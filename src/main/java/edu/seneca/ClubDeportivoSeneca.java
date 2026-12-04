@@ -34,6 +34,7 @@ import edu.seneca.modelo.usuarios.Turno;
 import edu.seneca.modelo.usuarios.Usuario;
 import edu.seneca.modelo.ventas.Bebida;
 import edu.seneca.modelo.ventas.LineaVenta;
+import edu.seneca.modelo.ventas.PagoMensualidad;
 import edu.seneca.modelo.ventas.Producto;
 import edu.seneca.modelo.ventas.TipoUbicacion;
 import edu.seneca.modelo.ventas.Venta;
@@ -67,6 +68,7 @@ public class ClubDeportivoSeneca implements Serializable {
     private List<Competencia> competencias;
     private List<Partido> partidos;
     private List<Venta> ventas;
+    private List<PagoMensualidad> mensualidades;
     private List<Torneo> torneos;
     private int consecutivoTorneos;
     private int consecutivoExternos;
@@ -81,6 +83,7 @@ public class ClubDeportivoSeneca implements Serializable {
         this.competencias = new ArrayList<>();
         this.partidos = new ArrayList<>();
         this.ventas = new ArrayList<>();
+        this.mensualidades = new ArrayList<>();
         this.torneos = new ArrayList<>();
         this.consecutivoTorneos = 0;
         this.consecutivoExternos = 0;
@@ -949,5 +952,27 @@ public class ClubDeportivoSeneca implements Serializable {
 
     public List<Venta> getVentas() {
         return ventas;
+    }
+
+    public void agregarVenta(Venta venta) {
+        ventas.add(venta);
+    }
+
+    public void registrarMensualidad(String idSocio, LocalDate fecha, double valorNeto) {
+        if (mensualidades == null) {
+            mensualidades = new ArrayList<>();
+        }
+        mensualidades.add(new PagoMensualidad(idSocio, fecha, valorNeto));
+    }
+
+    public List<PagoMensualidad> getMensualidades() {
+        if (mensualidades == null) {
+            mensualidades = new ArrayList<>();
+        }
+        return mensualidades;
+    }
+
+    public List<Competencia> getCompetencias() {
+        return competencias;
     }
 }

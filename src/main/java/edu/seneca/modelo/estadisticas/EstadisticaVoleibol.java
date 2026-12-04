@@ -12,4 +12,12 @@ public class EstadisticaVoleibol extends EstadisticaPartido {
         this.aces = aces;
         this.bloqueos = bloqueos;
     }
+
+    public int getAces() {
+        return aces;
+    }
+
+    public int getBloqueos() {
+        return bloqueos;
+    }
 }

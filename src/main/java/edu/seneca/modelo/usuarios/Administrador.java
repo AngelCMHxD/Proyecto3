@@ -46,6 +46,36 @@ public class Administrador extends Empleado {
         System.out.println("\tTotal cobrado: " + totalGeneral);
     }
 
+    public String construirReporteVentas(LocalDate fechaInicio, LocalDate fechaFin, List<Venta> ventas) {
+        int cantidadVentas = 0;
+        double totalTienda = 0;
+        double totalCafeteria = 0;
+        double totalGeneral = 0;
+
+        for (Venta venta : ventas) {
+            LocalDate fecha = venta.getFecha();
+            boolean dentroDelPeriodo = !fecha.isBefore(fechaInicio) && !fecha.isAfter(fechaFin);
+            if (dentroDelPeriodo) {
+                cantidadVentas++;
+                totalGeneral += venta.getTotal();
+                for (LineaVenta linea : venta.getLineas()) {
+                    if (linea.getProducto() instanceof ArticuloTienda) {
+                        totalTienda += linea.getSubtotal();
+                    } else if (linea.getProducto() instanceof ProductoCafeteria) {
+                        totalCafeteria += linea.getSubtotal();
+                    }
+                }
+            }
+        }
+
+        String texto = "Reporte de ventas del " + fechaInicio + " al " + fechaFin + "\n";
+        texto += "  Ventas registradas: " + cantidadVentas + "\n";
+        texto += "  Tienda (antes de descuentos): " + totalTienda + "\n";
+        texto += "  Cafeteria (antes de descuentos): " + totalCafeteria + "\n";
+        texto += "  Total cobrado: " + totalGeneral + "\n";
+        return texto;
+    }
+
     public void reabastecerInventario(String productoId, int cantidad, List<Producto> productos) throws Exception {
         for (Producto producto : productos) {
             if (producto.getId().equals(productoId)) {

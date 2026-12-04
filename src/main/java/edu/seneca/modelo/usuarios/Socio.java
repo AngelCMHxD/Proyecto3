@@ -24,6 +24,7 @@ public class Socio extends Usuario {
     private List<ReservaInstalacion> reservas;
     private List<InscripcionEquipo> inscripciones;
     private List<BonoDescuento> bonos;
+    private List<RegistroRanking> historialRankings;
 
     public Socio(String id, String nombre, String login, String password, NivelDeportivo nivel, LocalDate fechaNacimiento) {
         super(id, nombre, login, password);
@@ -36,6 +37,7 @@ public class Socio extends Usuario {
         this.reservas = new ArrayList<>();
         this.inscripciones = new ArrayList<>();
         this.bonos = new ArrayList<>();
+        this.historialRankings = new ArrayList<>();
     }
 
     public boolean esNivelCompatible(Socio otroSocio) {
@@ -82,11 +84,33 @@ public class Socio extends Usuario {
     }
 
     public void actualizarRanking(String disciplina, int puntos) {
+        actualizarRanking(disciplina, puntos, LocalDate.now());
+    }
+
+    public void actualizarRanking(String disciplina, int puntos, LocalDate fecha) {
         int rankingActual = 0;
         if (rankingsElo.containsKey(disciplina)) {
             rankingActual = rankingsElo.get(disciplina);
         }
-        rankingsElo.put(disciplina, rankingActual + puntos);
+        int nuevoPuntaje = rankingActual + puntos;
+        rankingsElo.put(disciplina, nuevoPuntaje);
+        if (historialRankings == null) {
+            historialRankings = new ArrayList<>();
+        }
+        historialRankings.add(new RegistroRanking(disciplina, fecha, nuevoPuntaje));
+    }
+
+    public List<RegistroRanking> getHistorialRankings(String disciplina) {
+        List<RegistroRanking> resultado = new ArrayList<>();
+        if (historialRankings == null) {
+            return resultado;
+        }
+        for (RegistroRanking registro : historialRankings) {
+            if (disciplina == null || registro.getDisciplina().equalsIgnoreCase(disciplina)) {
+                resultado.add(registro);
+            }
+        }
+        return resultado;
     }
 
     public int getRanking(String disciplina) {

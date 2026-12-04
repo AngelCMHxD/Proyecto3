@@ -33,4 +33,16 @@ public class PartidoInterno extends Partido {
     public List<EstadisticaPartido> getEstadisticas() {
         return estadisticas;
     }
+
+    public Equipo getEquipoLocal() {
+        return equipoLocal;
+    }
+
+    public Equipo getEquipoVisitante() {
+        return equipoVisitante;
+    }
+
+    public String getMarcadorFinal() {
+        return marcadorFinal;
+    }
 }

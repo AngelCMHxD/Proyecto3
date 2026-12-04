@@ -35,4 +35,12 @@ public class PartidoCompetencia extends Partido {
     public List<EstadisticaPartido> getEstadisticas() {
         return estadisticas;
     }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public String getMarcadorFinal() {
+        return marcadorFinal;
+    }
 }

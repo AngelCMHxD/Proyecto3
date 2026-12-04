@@ -20,8 +20,11 @@ import edu.seneca.modelo.usuarios.Socio;
 import edu.seneca.modelo.usuarios.Turno;
 import edu.seneca.modelo.ventas.ArticuloTienda;
 import edu.seneca.modelo.ventas.Bebida;
+import edu.seneca.modelo.ventas.LineaVenta;
+import edu.seneca.modelo.ventas.Producto;
 import edu.seneca.modelo.ventas.Snack;
 import edu.seneca.modelo.ventas.TipoUbicacion;
+import edu.seneca.modelo.ventas.Venta;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -44,6 +47,7 @@ public class GeneradorDatosPrueba {
         agregarDeportes(club);
         agregarActividad(club);
         agregarTorneos(club);
+        agregarDatosGraficas(club);
         return club;
     }
 
@@ -208,5 +212,140 @@ public class GeneradorDatosPrueba {
         club.inscribirEquipoEnTorneo(futbol.getId(), "FUT-MAY");
         club.crearTorneo("Dobles de padel", "Padel", "Intermedio", Modalidad.DOBLES, TipoTorneo.COMPETITIVO, 6, LocalDate.of(2026, 12, 5), 15000, 60, 0);
         club.crearTorneo("Festival de tenis de mesa", "Tenis de mesa", "Intermedio", Modalidad.SENCILLOS, TipoTorneo.RECREATIVO, 10, LocalDate.of(2026, 12, 19), 0, 0, 20000);
+    }
+
+    private static void agregarDatosGraficas(ClubDeportivoSeneca club) throws Exception {
+        Equipo futMay = club.buscarEquipo("FUT-MAY");
+        Equipo futMayB = club.buscarEquipo("FUT-MAY-B");
+        Equipo balMay = club.buscarEquipo("BAL-MAY");
+        Equipo volMay = club.buscarEquipo("VOL-MAY");
+
+        club.procesarInscripcion("S4", "BAL-MAY", "Alero", 11);
+        club.procesarInscripcion("S6", "BAL-MAY", "Escolta", 7);
+        club.procesarInscripcion("S2", "VOL-MAY", "Rematador", 4);
+        club.procesarInscripcion("S4", "VOL-MAY", "Libero", 12);
+
+        PartidoCompetencia pcFut1 = new PartidoCompetencia("PC-2", LocalDate.of(2026, 10, 15), "Futbol", futMay, "Universidad Javeriana", "Cancha Norte");
+        pcFut1.registrarResultado("3-1");
+        club.agregarPartido(pcFut1);
+        registrarDato(club, "PC-2", "S2", "goles", 2);
+        registrarDato(club, "PC-2", "S6", "goles", 1);
+
+        PartidoCompetencia pcFut2 = new PartidoCompetencia("PC-3", LocalDate.of(2026, 10, 22), "Futbol", futMay, "Universidad Rosario", "Cancha Norte");
+        pcFut2.registrarResultado("1-1");
+        club.agregarPartido(pcFut2);
+        registrarDato(club, "PC-3", "S7", "goles", 1);
+
+        PartidoCompetencia pcFut3 = new PartidoCompetencia("PC-4", LocalDate.of(2026, 10, 29), "Futbol", futMay, "Universidad Nacional", "Cancha Sur");
+        pcFut3.registrarResultado("0-2");
+        club.agregarPartido(pcFut3);
+
+        PartidoInterno piFut = new PartidoInterno("PI-2", LocalDate.of(2026, 11, 2), "Futbol", futMay, futMayB);
+        piFut.registrarResultado("4-2");
+        club.agregarPartido(piFut);
+        registrarDato(club, "PI-2", "S2", "goles", 1);
+        registrarDato(club, "PI-2", "S6", "goles", 2);
+        registrarDato(club, "PI-2", "S8", "goles", 1);
+
+        PartidoCompetencia pcBal2 = new PartidoCompetencia("PC-5", LocalDate.of(2026, 10, 19), "Baloncesto", balMay, "Universidad Javeriana", "Coliseo");
+        pcBal2.registrarResultado("64-70");
+        club.agregarPartido(pcBal2);
+        registrarDato(club, "PC-5", "S2", "puntos", 18);
+        registrarDato(club, "PC-5", "S4", "puntos", 14);
+        registrarDato(club, "PC-5", "S6", "puntos", 10);
+
+        PartidoCompetencia pcVol1 = new PartidoCompetencia("PC-6", LocalDate.of(2026, 10, 25), "Voleibol", volMay, "Externado", "Coliseo");
+        pcVol1.registrarResultado("3-1");
+        club.agregarPartido(pcVol1);
+        registrarDato(club, "PC-6", "S5", "aces", 5);
+        registrarDato(club, "PC-6", "S2", "aces", 3);
+        registrarDato(club, "PC-6", "S4", "aces", 2);
+
+        Socio mateo = club.buscarSocio("S2");
+        Socio valentina = club.buscarSocio("S5");
+        Socio laura = club.buscarSocio("S1");
+        Socio daniel = club.buscarSocio("S4");
+
+        LocalDate baseSemana = LocalDate.of(2026, 10, 5);
+        mateo.actualizarRanking("Tenis", 25, baseSemana);
+        mateo.actualizarRanking("Tenis", 40, baseSemana.plusWeeks(1));
+        mateo.actualizarRanking("Tenis", -15, baseSemana.plusWeeks(2));
+        mateo.actualizarRanking("Tenis", 35, baseSemana.plusWeeks(3));
+        mateo.actualizarRanking("Tenis", 30, baseSemana.plusWeeks(4));
+
+        valentina.actualizarRanking("Tenis", 20, baseSemana);
+        valentina.actualizarRanking("Tenis", -10, baseSemana.plusWeeks(1));
+        valentina.actualizarRanking("Tenis", 30, baseSemana.plusWeeks(2));
+        valentina.actualizarRanking("Tenis", 25, baseSemana.plusWeeks(3));
+
+        laura.actualizarRanking("Tenis", 15, baseSemana);
+        laura.actualizarRanking("Tenis", 20, baseSemana.plusWeeks(1));
+        laura.actualizarRanking("Tenis", 10, baseSemana.plusWeeks(2));
+        laura.actualizarRanking("Tenis", -5, baseSemana.plusWeeks(3));
+
+        daniel.actualizarRanking("Padel", 1300, baseSemana);
+        daniel.actualizarRanking("Padel", 30, baseSemana.plusWeeks(1));
+        daniel.actualizarRanking("Padel", 45, baseSemana.plusWeeks(2));
+        daniel.actualizarRanking("Padel", 20, baseSemana.plusWeeks(3));
+
+        Entrenador carlos = (Entrenador) club.buscarUsuario("E1");
+        Entrenador paula = (Entrenador) club.buscarUsuario("E2");
+        Instalacion cancha = club.buscarInstalacion("TEN-2");
+
+        String[][] asistenciaSemanas = {
+            {"S2", "S4", "S6", "S7"},
+            {"S2", "S4", "S6", "S7", "S8", "S9"},
+            {"S2", "S6", "S7", "S8", "S10"},
+            {"S2", "S4", "S6", "S7", "S8", "S9", "S10"}
+        };
+        for (int i = 0; i < asistenciaSemanas.length; i++) {
+            SesionEntrenamiento sesionFut = carlos.planearSesion(baseSemana.plusWeeks(i), LocalTime.of(16, 0), 90, cancha);
+            for (String idSocio : asistenciaSemanas[i]) {
+                sesionFut.registrarAsistencia(new RegistroAsistencia(club.buscarSocio(idSocio), "Asistio", 4, null));
+            }
+        }
+
+        String[][] asistenciaBal = {
+            {"S2", "S4"},
+            {"S2", "S4", "S6"},
+            {"S2", "S6"},
+            {"S2", "S4", "S6"}
+        };
+        for (int i = 0; i < asistenciaBal.length; i++) {
+            SesionEntrenamiento sesionBal = paula.planearSesion(baseSemana.plusWeeks(i).plusDays(2), LocalTime.of(18, 0), 75, cancha);
+            for (String idSocio : asistenciaBal[i]) {
+                sesionBal.registrarAsistencia(new RegistroAsistencia(club.buscarSocio(idSocio), "Asistio", 5, null));
+            }
+        }
+
+        LocalDate hoy = LocalDate.now();
+        registrarVentaFecha(club, "S1", hoy.minusDays(4), new String[] {"P2", "P6"});
+        registrarVentaFecha(club, "S2", hoy.minusDays(3), new String[] {"P1", "P5", "P8"});
+        registrarVentaFecha(club, "S4", hoy.minusDays(2), new String[] {"P3", "P7", "P9"});
+        registrarVentaFecha(club, "S5", hoy.minusDays(1), new String[] {"P2", "P5", "P6", "P8"});
+        registrarVentaFecha(club, "S6", hoy, new String[] {"P3", "P7"});
+
+        club.registrarMensualidad("S1", hoy.minusDays(4), 150000);
+        club.registrarMensualidad("S2", hoy.minusDays(3), 180000);
+        club.registrarMensualidad("S4", hoy.minusDays(2), 150000);
+        club.registrarMensualidad("S5", hoy.minusDays(1), 180000);
+        club.registrarMensualidad("S6", hoy, 150000);
+    }
+
+    private static void registrarDato(ClubDeportivoSeneca club, String idPartido, String idSocio, String clave, int valor) throws Exception {
+        Map<String, Integer> datos = new HashMap<>();
+        datos.put(clave, valor);
+        club.registrarEstadistica(idPartido, idSocio, datos);
+    }
+
+    private static void registrarVentaFecha(ClubDeportivoSeneca club, String idUsuario, LocalDate fecha, String[] idsProductos) throws Exception {
+        Venta venta = new Venta(fecha, idUsuario);
+        for (String idProducto : idsProductos) {
+            Producto producto = club.buscarProducto(idProducto);
+            double subtotal = producto.getPrecioBase() + producto.getImpuesto();
+            venta.agregarLineaVenta(new LineaVenta(producto, 1, subtotal));
+        }
+        venta.calcularTotalFinal(0);
+        club.agregarVenta(venta);
     }
 }

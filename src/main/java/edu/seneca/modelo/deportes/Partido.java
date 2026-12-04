@@ -24,4 +24,8 @@ public abstract class Partido implements Serializable {
     public String getDeporte() {
         return deporte;
     }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
 }
